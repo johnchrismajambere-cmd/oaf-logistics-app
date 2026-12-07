@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#166534">
+<title>OAF Burundi - Logistics Dashboard</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#166534;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px}
+ img{width:96px;height:96px;border-radius:20px}
+ a,button{background:#fff;color:#166534;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+ #ios{display:none;font-size:14px;opacity:.9;max-width:300px}
+ small{opacity:.8}
+</style>
+</head>
+<body>
+<img src="icons/icon-192.png" alt="">
+<h1 style="margin:0;font-size:22px">OAF Burundi Logistics</h1>
+<a id="open" href="#">Ouvrir le dashboard</a>
+<button id="install" style="display:none">Installer l'app</button>
+<div id="ios">iPhone/iPad : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</div>
+<small>Connexion avec ton compte oneacrefund.org</small>
+<script>
+// Dashboard address (access is limited to oneacrefund.org accounts; this page holds no data)
+var DASH = "https://script.google.com/a/macros/oneacrefund.org/s/AKfycbxcPYwVmJb3mOp2sC-ecpMZZ7i1qmulqHNOigmKr6R6rklGoJxdshUh48DxdooagScf/exec";
+document.getElementById("open").href = DASH;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+var evt = null, btn = document.getElementById("install");
+addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); evt = e; if(!standalone) btn.style.display = "inline-block"; });
+btn.onclick = function(){ if(evt){ evt.prompt(); evt = null; btn.style.display = "none"; } };
+if (/iphone|ipad/i.test(navigator.userAgent) && !standalone) document.getElementById("ios").style.display = "block";
+// Opened as an installed app -> go straight to the dashboard
+if (standalone) location.replace(DASH);
+</script>
+</body>
+</html>
